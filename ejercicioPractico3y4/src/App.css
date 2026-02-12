@@ -1,269 +1,397 @@
-/* App.css - Minimalista y Profesional */
+/* App.css - Versión Integrada con Todos los Desafíos */
 
-/* Reset suave */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* Variables minimalistas */
 :root {
-  --primary: #2563eb;
-  --primary-light: #3b82f6;
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
   --secondary: #10b981;
+  --accent-1: #f59e0b;
+  --accent-2: #ef4444;
+  --accent-3: #8b5cf6;
   --gray-50: #f9fafb;
   --gray-100: #f3f4f6;
   --gray-200: #e5e7eb;
   --gray-600: #4b5563;
   --gray-700: #374151;
   --gray-800: #1f2937;
+  --gray-900: #111827;
   --white: #ffffff;
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  --radius: 8px;
-  --radius-lg: 12px;
-  --transition: all 0.2s ease-in-out;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --radius: 12px;
 }
 
-/* Base */
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--gray-50);
   color: var(--gray-800);
-  background-color: var(--gray-50);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
 }
 
-/* Contenedor principal */
 .App {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--white);
 }
 
-/* Header limpio */
+/* ===== HEADER MEJORADO ===== */
 .App > header {
-  text-align: center;
-  padding: 3rem 2rem 2rem;
-  background: var(--white);
-  border-bottom: 1px solid var(--gray-200);
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+  color: white;
+  padding: 2rem 2rem 1.5rem;
+  position: relative;
+  overflow: hidden;
 }
 
-.App > header h1 {
-  font-size: 2.25rem;
-  font-weight: 700;
-  color: var(--gray-800);
-  margin-bottom: 0.75rem;
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.header-left h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #fff, #e0e7ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   letter-spacing: -0.025em;
 }
 
-.App > header p {
-  font-size: 1.125rem;
-  color: var(--gray-600);
-  max-width: 36rem;
-  margin: 0 auto;
-  font-weight: 400;
+.header-left h2 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  opacity: 0.95;
 }
 
-/* Contenido principal - Centrado y con buen espaciado */
+.header-left p {
+  font-size: 1rem;
+  opacity: 0.85;
+  max-width: 600px;
+}
+
+.header-right {
+  text-align: right;
+}
+
+.challenge-badge {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 1rem;
+}
+
+.student-id {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.id-label {
+  opacity: 0.8;
+  margin-right: 0.5rem;
+}
+
+.id-value {
+  font-weight: 600;
+  color: #fcd34d;
+}
+
+/* ===== NAVEGACIÓN DE DESAFÍOS ===== */
+.challenge-nav {
+  max-width: 1200px;
+  margin: 2rem auto 0;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.challenge-nav a {
+  color: white;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.challenge-nav a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+/* ===== MAIN CONTENT ===== */
 .App > main {
   flex: 1;
+  max-width: 1200px;
   width: 100%;
-  max-width: 48rem; /* 768px */
   margin: 0 auto;
   padding: 2rem;
 }
 
-/* Secciones de componentes */
-.App > main > section {
+/* ===== SECCIONES DE DESAFÍOS ===== */
+.challenge-section {
   background: var(--white);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
   margin: 2rem 0;
-  padding: 2rem;
-  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  box-shadow: var(--shadow);
   border: 1px solid var(--gray-200);
-  transition: var(--transition);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.App > main > section:first-child {
-  margin-top: 0;
-}
-
-.App > main > section:last-child {
-  margin-bottom: 0;
-}
-
-.App > main > section:hover {
+.challenge-section:hover {
+  transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
-  border-color: var(--gray-300);
 }
 
-/* Separador sutil entre secciones */
+.section-header {
+  background: linear-gradient(to right, var(--gray-50), white);
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.challenge-number {
+  background: var(--primary);
+  color: white;
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.challenge-title {
+  flex: 1;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--gray-800);
+  margin: 0;
+}
+
+.challenge-points {
+  background: var(--gray-100);
+  color: var(--gray-600);
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
 .section-divider {
   height: 1px;
-  background: var(--gray-200);
-  margin: 2.5rem 0;
-  border: none;
+  background: linear-gradient(to right, transparent, var(--gray-200), transparent);
 }
 
-/* Footer minimalista */
-.App > footer {
+.challenge-content {
   padding: 2rem;
-  text-align: center;
-  background: var(--gray-50);
-  border-top: 1px solid var(--gray-200);
+}
+
+/* ===== BADGES DE CONCEPTOS ===== */
+.concept-badge {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.badge {
+  background: var(--gray-100);
+  color: var(--gray-700);
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border: 1px solid var(--gray-200);
+}
+
+.badge:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  transition: all 0.2s ease;
+}
+
+/* ===== FOOTER MEJORADO ===== */
+.App > footer {
+  background: var(--gray-900);
+  color: white;
+  padding: 3rem 2rem;
   margin-top: auto;
 }
 
-.App > footer p {
-  color: var(--gray-600);
-  font-size: 0.875rem;
-  margin-bottom: 0.5rem;
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-.App > footer small {
-  color: var(--gray-600);
-  font-size: 0.75rem;
-  opacity: 0.75;
+.footer-stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-bottom: 2.5rem;
 }
 
-/* Badge sutil para componentes */
-.components-badge {
-  display: inline-block;
-  background: var(--gray-100);
-  color: var(--gray-700);
-  padding: 0.375rem 0.75rem;
+.stat {
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--gray-400);
+}
+
+.footer-components {
+  margin-bottom: 2rem;
+}
+
+.footer-components p {
+  color: var(--gray-400);
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.components-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  background: var(--gray-800);
+  padding: 1.5rem;
   border-radius: var(--radius);
-  font-size: 0.75rem;
-  font-weight: 500;
-  margin-top: 0.5rem;
+}
+
+.components-grid span {
+  color: var(--gray-300);
+  font-size: 0.85rem;
   font-family: 'SF Mono', Monaco, 'Cascadia Mono', monospace;
 }
 
-/* Estados de los desafíos */
-.challenge-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  background: var(--gray-100);
-  border-radius: var(--radius);
-  font-size: 0.875rem;
-  color: var(--gray-700);
-  margin-top: 1rem;
+.components-grid span::before {
+  content: "📁 ";
+  opacity: 0.7;
 }
 
-.challenge-status::before {
-  content: "✓";
-  color: var(--secondary);
-  font-weight: bold;
+.footer-note {
+  color: var(--gray-400);
+  margin: 1.5rem 0 0.5rem;
+  font-size: 0.95rem;
 }
 
-/* Responsive */
+.App > footer small {
+  color: var(--gray-500);
+  font-size: 0.8rem;
+  display: block;
+}
+
+/* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
-  .App > header {
-    padding: 2rem 1.5rem 1.5rem;
+  .header-content {
+    flex-direction: column;
+    text-align: center;
   }
   
-  .App > header h1 {
-    font-size: 1.875rem;
+  .header-right {
+    text-align: center;
   }
   
-  .App > header p {
-    font-size: 1rem;
+  .challenge-nav {
+    justify-content: center;
   }
   
-  .App > main {
-    padding: 1.5rem;
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
   }
   
-  .App > main > section {
-    padding: 1.5rem;
-    margin: 1.5rem 0;
+  .footer-stats {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .components-grid {
+    grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 480px) {
-  .App > header h1 {
-    font-size: 1.5rem;
+/* ===== ANIMACIONES ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
   }
-  
-  .App > main {
-    padding: 1rem;
-  }
-  
-  .App > main > section {
-    padding: 1.25rem;
-    margin: 1.25rem 0;
-  }
-  
-  .App > footer {
-    padding: 1.5rem;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-/* Scrollbar minimalista */
-::-webkit-scrollbar {
-  width: 8px;
+.challenge-section {
+  animation: fadeInUp 0.5s ease-out;
+  animation-fill-mode: both;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--gray-100);
+.challenge-section:nth-child(1) { animation-delay: 0.1s; }
+.challenge-section:nth-child(2) { animation-delay: 0.2s; }
+.challenge-section:nth-child(3) { animation-delay: 0.3s; }
+.challenge-section:nth-child(4) { animation-delay: 0.4s; }
+.challenge-section:nth-child(5) { animation-delay: 0.5s; }
+
+/* ===== SCROLL SMOOTH ===== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--gray-300);
-  border-radius: 4px;
+/* ===== UTILIDADES ===== */
+.text-gradient {
+  background: linear-gradient(135deg, var(--primary), var(--accent-3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--gray-400);
+.hover-scale {
+  transition: transform 0.2s ease;
 }
 
-/* Foco accesible */
-:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
-}
-
-/* Modo oscuro opcional */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --gray-50: #111827;
-    --gray-100: #1f2937;
-    --gray-200: #374151;
-    --gray-600: #9ca3af;
-    --gray-700: #d1d5db;
-    --gray-800: #f3f4f6;
-    --white: #1f2937;
-  }
-  
-  body {
-    color: var(--gray-700);
-    background-color: var(--gray-50);
-  }
-  
-  .App {
-    background: var(--gray-50);
-  }
-  
-  .App > header {
-    background: var(--gray-50);
-    border-bottom-color: var(--gray-200);
-  }
-  
-  .App > main > section {
-    background: var(--white);
-    border-color: var(--gray-200);
-  }
-  
-  .App > footer {
-    background: var(--gray-100);
-    border-top-color: var(--gray-200);
-  }
+.hover-scale:hover {
+  transform: scale(1.02);
 }
